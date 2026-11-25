@@ -1,31 +1,33 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { User } from "@/types/user";
-import { authService } from "@/services/authService";
+import { useEffect, useState } from "react";
+import { useAuthStore } from "@/store/useAuthStore";
+import { authService } from "@/services/auth.service";
 
 export function useAuth() {
-  const [user, setUser] = useState<User | null>(null);
+  const { user, accessToken, isAuthenticated, setAuth, clearAuth } = useAuthStore();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
-    if (!token) {
+    // If we have token, ensure fresh user data from server
+    if (accessToken) {
+      authService
+        .getMe()
+        .then((res) => {
+          if (res?.data) {
+            setAuth(res.data, accessToken);
+          }
+        })
+        .catch(() => {
+          clearAuth();
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    } else {
       setLoading(false);
-      return;
     }
+  }, [accessToken, clearAuth, setAuth]);
 
-    authService
-      .getMe()
-      .then((res) => setUser(res.data))
-      .catch(() => {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("refresh_token");
-        setUser(null);
-      })
-      .finally(() => setLoading(false));
-  }, []);
-
-  return { user, loading, isAuthenticated: !!user };
+  return { user, loading, isAuthenticated, clearAuth };
 }
-

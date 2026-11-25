@@ -1,7 +1,10 @@
 export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: "/api/v1/auth/login",
-    REGISTER: "/api/v1/auth/register",
+    SIGNUP: "/api/v1/auth/signup",
+    REGISTER: "/api/v1/auth/signup",
+    SEND_OTP: "/api/v1/auth/send-otp",
+    VERIFY_OTP: "/api/v1/auth/verify-otp",
     REFRESH_TOKEN: "/api/v1/auth/refresh-token",
     LOGOUT: "/api/v1/auth/logout",
     GOOGLE_LOGIN: "/api/v1/auth/google",
