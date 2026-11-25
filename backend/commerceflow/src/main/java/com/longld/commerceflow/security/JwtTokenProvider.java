@@ -67,7 +67,9 @@ public class JwtTokenProvider {
     }
 
     public String generateRefreshToken(String email) {
-        return buildToken(new HashMap<>(), email, refreshTokenExpiration);
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("jti", java.util.UUID.randomUUID().toString());
+        return buildToken(claims, email, refreshTokenExpiration);
     }
 
     private String buildToken(Map<String, Object> claims, String subject, long expirationMs) {

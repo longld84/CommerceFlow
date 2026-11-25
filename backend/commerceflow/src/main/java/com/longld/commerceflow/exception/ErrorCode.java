@@ -46,6 +46,12 @@ public enum ErrorCode {
     COUPON_LIMIT_REACHED(4007, "Coupon usage limit reached", HttpStatus.BAD_REQUEST),
     COUPON_MIN_ORDER_NOT_MET(4008, "Minimum order amount for coupon not met", HttpStatus.BAD_REQUEST),
 
+    // 102x: Social Auth Errors
+    GOOGLE_ID_TOKEN_INVALID(1021, "Google ID token is invalid or expired", HttpStatus.UNAUTHORIZED),
+    GOOGLE_AUTH_FAILED(1022, "Google authentication failed", HttpStatus.BAD_REQUEST),
+    ACCOUNT_INACTIVE(1023, "User account is disabled or inactive", HttpStatus.FORBIDDEN),
+    SOCIAL_ACCOUNT_ALREADY_LINKED(1024, "This Google account is already linked to another user", HttpStatus.CONFLICT),
+
     // Resource generic
     RESOURCE_NOT_FOUND(1020, "Requested resource not found", HttpStatus.NOT_FOUND);
 

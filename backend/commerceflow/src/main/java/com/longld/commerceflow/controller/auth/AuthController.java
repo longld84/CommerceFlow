@@ -1,6 +1,7 @@
 package com.longld.commerceflow.controller.auth;
 
 import com.longld.commerceflow.common.ApiResponse;
+import com.longld.commerceflow.dto.auth.request.GoogleLoginRequestDTO;
 import com.longld.commerceflow.dto.auth.request.LoginRequestDTO;
 import com.longld.commerceflow.dto.auth.request.RefreshTokenRequestDTO;
 import com.longld.commerceflow.dto.auth.request.SendOtpRequestDTO;
@@ -50,6 +51,12 @@ public class AuthController {
         return ResponseEntity.ok(ApiResponse.success("Login successful", authResponse));
     }
 
+    @PostMapping("/google")
+    public ResponseEntity<ApiResponse<AuthResponseDTO>> googleLogin(@Valid @RequestBody GoogleLoginRequestDTO request) {
+        AuthResponseDTO authResponse = authService.googleLogin(request);
+        return ResponseEntity.ok(ApiResponse.success("Login with Google successful", authResponse));
+    }
+
     @PostMapping("/refresh-token")
     public ResponseEntity<ApiResponse<AuthResponseDTO>> refreshToken(@Valid @RequestBody RefreshTokenRequestDTO request) {
         AuthResponseDTO authResponse = authService.refreshToken(request);
@@ -63,4 +70,7 @@ public class AuthController {
         }
         return ResponseEntity.ok(ApiResponse.success("Logout successful", null));
     }
+
+    
 }
+
