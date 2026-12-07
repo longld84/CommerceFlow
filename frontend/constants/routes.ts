@@ -16,6 +16,7 @@ export const ROUTES = {
   ADMIN: {
     DASHBOARD: "/admin",
     PRODUCTS: "/admin/products",
+    PRODUCT_NEW: "/admin/products/new",
     ORDERS: "/admin/orders",
     CATEGORIES: "/admin/categories",
   },

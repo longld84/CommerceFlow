@@ -151,7 +151,7 @@ export function RegisterForm() {
       <div>
         <h2 className="text-xl font-bold tracking-tight text-zinc-900">Tạo tài khoản mới</h2>
         <p className="mt-1 text-xs text-zinc-500">
-          Trải nghiệm mua sắm nội thất & decor tối giản cùng CommerceFlow
+          Trải nghiệm mua sắm nội thất & decor tối giản cùng Sunset Studio
         </p>
       </div>
 

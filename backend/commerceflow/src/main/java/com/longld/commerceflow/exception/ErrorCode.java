@@ -35,6 +35,16 @@ public enum ErrorCode {
     PRODUCT_NOT_FOUND(3002, "Product not found", HttpStatus.NOT_FOUND),
     PRODUCT_VARIANT_NOT_FOUND(3003, "Product variant not found", HttpStatus.NOT_FOUND),
     OUT_OF_STOCK(3004, "Product is out of stock or insufficient quantity", HttpStatus.BAD_REQUEST),
+    CATEGORY_HAS_CHILDREN(3005, "Cannot delete category that still has child categories", HttpStatus.CONFLICT),
+    CATEGORY_HAS_PRODUCTS(3006, "Cannot delete category that still has products", HttpStatus.CONFLICT),
+    CATEGORY_CIRCULAR_REFERENCE(3007, "Circular reference detected in category hierarchy", HttpStatus.BAD_REQUEST),
+    CATEGORY_MAX_DEPTH_EXCEEDED(3008, "Category hierarchy cannot exceed 3 levels", HttpStatus.BAD_REQUEST),
+    CATEGORY_SLUG_ALREADY_EXISTS(3009, "Category slug already exists", HttpStatus.CONFLICT),
+    PRODUCT_SLUG_ALREADY_EXISTS(3010, "Product slug already exists", HttpStatus.CONFLICT),
+    PRODUCT_SKU_ALREADY_EXISTS(3011, "Product variant SKU already exists", HttpStatus.CONFLICT),
+    PRODUCT_NO_VARIANTS(3012, "Active product must have at least one variant", HttpStatus.BAD_REQUEST),
+    INVALID_IMAGE_FILE(3013, "Invalid image file. Only JPEG, PNG, WebP up to 5MB are allowed", HttpStatus.BAD_REQUEST),
+    MEDIA_UPLOAD_FAILED(3014, "Failed to upload or delete media file", HttpStatus.INTERNAL_SERVER_ERROR),
 
     // 4xxx: Cart & Order Errors
     CART_NOT_FOUND(4001, "Cart not found", HttpStatus.NOT_FOUND),

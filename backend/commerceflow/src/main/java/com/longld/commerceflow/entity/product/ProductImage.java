@@ -23,6 +23,9 @@ public class ProductImage {
     @Column(name = "image_url", columnDefinition = "TEXT", nullable = false)
     private String imageUrl;
 
+    @Column(name = "public_id", length = 255)
+    private String publicId;
+
     @Builder.Default
     @Column(name = "is_thumbnail", nullable = false)
     private Boolean isThumbnail = false;

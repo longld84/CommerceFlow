@@ -25,3 +25,7 @@ replay_pid*
 
 #docs
 *.docs
+docs/
+
+#node_modules
+node_modules/

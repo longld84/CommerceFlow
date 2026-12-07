@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Đặt hàng thành công | CommerceFlow",
+  title: "Đặt hàng thành công | Sunset Studio",
 };
 
 export default function CheckoutSuccessPage() {
@@ -16,7 +16,7 @@ export default function CheckoutSuccessPage() {
         Thanh toán thành công!
       </h1>
       <p className="text-sm text-zinc-600 mb-6">
-        Cảm ơn bạn đã tin tưởng CommerceFlow. Đơn hàng của bạn đang được xử lý và chuẩn bị giao.
+        Cảm ơn bạn đã tin tưởng Sunset Studio. Đơn hàng của bạn đang được xử lý và chuẩn bị giao.
       </p>
       <div className="flex justify-center gap-4">
         <Link

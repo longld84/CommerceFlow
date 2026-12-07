@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Thanh toán đơn hàng | CommerceFlow",
+  title: "Thanh toán đơn hàng | Sunset Studio",
 };
 
 export default function CheckoutPage() {

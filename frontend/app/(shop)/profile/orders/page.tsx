@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Lịch sử đơn hàng | CommerceFlow",
+  title: "Lịch sử đơn hàng | Sunset Studio",
 };
 
 export default function OrdersPage() {

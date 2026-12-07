@@ -1,4 +1,10 @@
-import Link from "next/link";
+"use client";
+
+import { Suspense, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import AdminSidebar from "@/components/layout/AdminSidebar";
+import { ToastContainer } from "@/components/ui/ToastContainer";
+import { useAuth } from "@/hooks/useAuth";
 import { ROUTES } from "@/constants/routes";
 
 export default function AdminLayout({
@@ -6,29 +12,51 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const router = useRouter();
+  const { user, loading, isAuthenticated } = useAuth();
+
+  const isAdmin =
+    Boolean(user?.role) && user?.role.replace(/^ROLE_/, "").toUpperCase() === "ADMIN";
+
+  useEffect(() => {
+    if (loading) return;
+    if (!isAuthenticated || !user) {
+      router.replace(ROUTES.AUTH.LOGIN);
+      return;
+    }
+    if (!isAdmin) {
+      router.replace(ROUTES.HOME);
+    }
+  }, [loading, isAuthenticated, user, isAdmin, router]);
+
+  const isReady = !loading && isAuthenticated && isAdmin;
+
   return (
-    <div className="min-h-screen flex bg-zinc-100">
-      <aside className="w-64 bg-zinc-900 text-zinc-100 flex flex-col p-4">
-        <div className="text-lg font-bold py-2 border-b border-zinc-800">
-          Admin Portal
+    <div className="relative min-h-screen flex flex-col lg:flex-row bg-[#FAF8F5] text-[#1E1C1A]">
+      <Suspense
+        fallback={
+          <aside className="hidden lg:block w-64 bg-[#1E1C1A] shrink-0 min-h-screen" />
+        }
+      >
+        <AdminSidebar />
+      </Suspense>
+      <main className="relative flex-1 p-4 sm:p-6 md:p-8 overflow-x-hidden">
+        <ToastContainer />
+        <div className={isReady ? "" : "invisible pointer-events-none"}>
+          <Suspense
+            fallback={
+              <div className="p-8 text-sm text-[#6E665E]">Đang tải…</div>
+            }
+          >
+            {children}
+          </Suspense>
         </div>
-        <nav className="mt-6 flex flex-col gap-2 text-sm">
-          <Link href={ROUTES.ADMIN.DASHBOARD} className="px-3 py-2 rounded-lg bg-zinc-800">
-            Tổng quan
-          </Link>
-          <Link href={ROUTES.ADMIN.PRODUCTS} className="px-3 py-2 rounded-lg hover:bg-zinc-800">
-            Sản phẩm & Biến thể
-          </Link>
-          <Link href={ROUTES.ADMIN.ORDERS} className="px-3 py-2 rounded-lg hover:bg-zinc-800">
-            Đơn hàng
-          </Link>
-          <Link href={ROUTES.HOME} className="mt-auto px-3 py-2 text-xs text-zinc-400 hover:text-white">
-            ← Quay về cửa hàng
-          </Link>
-        </nav>
-      </aside>
-      <main className="flex-1 p-8">{children}</main>
+        {!isReady && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#FAF8F5] text-sm text-[#6E665E]">
+            Đang kiểm tra quyền quản trị…
+          </div>
+        )}
+      </main>
     </div>
   );
 }
-

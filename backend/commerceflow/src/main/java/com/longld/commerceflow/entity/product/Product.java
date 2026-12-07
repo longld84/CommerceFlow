@@ -17,7 +17,10 @@ import java.util.List;
 @Builder
 @Entity
 @Table(name = "products", indexes = {
-        @Index(name = "idx_products_slug", columnList = "slug")
+        @Index(name = "idx_products_slug", columnList = "slug"),
+        @Index(name = "idx_products_style", columnList = "style"),
+        @Index(name = "idx_products_material", columnList = "material"),
+        @Index(name = "idx_products_is_active", columnList = "is_active")
 })
 //thông tin chung sp
 public class Product extends BaseEntity {
@@ -51,6 +54,14 @@ public class Product extends BaseEntity {
     @Builder.Default
     @Column(name = "is_active", nullable = false)
     private Boolean isActive = true;
+
+    @Builder.Default
+    @Column(name = "is_featured", nullable = false)
+    private Boolean isFeatured = false;
+
+    @Builder.Default
+    @Column(name = "sold_count", nullable = false)
+    private Integer soldCount = 0;
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default

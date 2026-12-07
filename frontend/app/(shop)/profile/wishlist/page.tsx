@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Sản phẩm yêu thích | CommerceFlow",
+  title: "Sản phẩm yêu thích | Sunset Studio",
 };
 
 export default function WishlistPage() {

@@ -19,6 +19,14 @@ export const API_ENDPOINTS = {
   },
   PRODUCT: {
     BASE: "/api/v1/products",
+    FILTERS: "/api/v1/products/filters",
+  },
+  ADMIN: {
+    DASHBOARD_SUMMARY: "/api/v1/admin/dashboard/summary",
+    CATEGORIES: "/api/v1/admin/categories",
+    PRODUCTS: "/api/v1/admin/products",
+    MEDIA_UPLOAD: "/api/v1/admin/media/upload",
+    MEDIA_DELETE: "/api/v1/admin/media",
   },
   CART: {
     BASE: "/api/v1/carts",

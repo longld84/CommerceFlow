@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Layer 1 & 2: Base Warm Editorial Palette */
+  --color-cream: #FAF8F5;
+  --color-sand: #F2ECE4;
+  --color-charcoal: #1E1C1A;
+  --color-terracotta: #C86D51;
+  --color-terracotta-hover: #B35B40;
+  --color-taupe: #6E665E;
+  --color-hairline: #E6DFD5;
+
+  /* Material & Style Accents */
+  --color-nordic-moss: #4A5D4E;
+  --color-nordic-oak: #E6D8C5;
+  --color-minimal-lime: #E6E2DC;
+  --color-minimal-stone: #8C8881;
+  --color-vintage-walnut: #5C4332;
+  --color-vintage-brass: #B38B59;
+  --color-modern-travertine: #DFD7CC;
+  --color-modern-slate: #3E4347;
+
+  --background: var(--color-cream);
+  --foreground: var(--color-charcoal);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-cream: var(--color-cream);
+  --color-sand: var(--color-sand);
+  --color-charcoal: var(--color-charcoal);
+  --color-terracotta: var(--color-terracotta);
+  --color-terracotta-hover: var(--color-terracotta-hover);
+  --color-taupe: var(--color-taupe);
+  --color-hairline: var(--color-hairline);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-nordic-moss: var(--color-nordic-moss);
+  --color-nordic-oak: var(--color-nordic-oak);
+  --color-minimal-lime: var(--color-minimal-lime);
+  --color-minimal-stone: var(--color-minimal-stone);
+  --color-vintage-walnut: var(--color-vintage-walnut);
+  --color-vintage-brass: var(--color-vintage-brass);
+  --color-modern-travertine: var(--color-modern-travertine);
+  --color-modern-slate: var(--color-modern-slate);
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  position: relative;
+}
+
+/* Subtle paper / linen grain texture across the editorial canvas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='linenNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23linenNoise)'/%3E%3C/svg%3E");
+}
+
+h1, h2, .font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* React View Transitions — Shared Element Morph & Accessibility */
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }

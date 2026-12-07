@@ -53,7 +53,7 @@ export function LoginForm() {
       <div>
         <h2 className="text-xl font-bold tracking-tight text-zinc-900">Đăng nhập</h2>
         <p className="mt-1 text-xs text-zinc-500">
-          Chào mừng bạn quay lại với CommerceFlow
+          Chào mừng bạn quay lại với Sunset Studio
         </p>
       </div>
 

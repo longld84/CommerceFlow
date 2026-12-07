@@ -35,18 +35,21 @@ export const useAuthStore = create<AuthState>()(
       refreshToken: null,
       isAuthenticated: false,
       setAuth: (user: User, accessToken: string, refreshToken?: string) => {
-        if (typeof window !== "undefined") {
-          localStorage.setItem("access_token", accessToken);
-          if (refreshToken) {
-            localStorage.setItem("refresh_token", refreshToken);
+        set((state) => {
+          const resolvedRefreshToken = refreshToken ?? state.refreshToken ?? null;
+          if (typeof window !== "undefined") {
+            localStorage.setItem("access_token", accessToken);
+            if (resolvedRefreshToken) {
+              localStorage.setItem("refresh_token", resolvedRefreshToken);
+            }
           }
-        }
-        setCookies(accessToken, user.role);
-        set({
-          user,
-          accessToken,
-          refreshToken: refreshToken || null,
-          isAuthenticated: true,
+          setCookies(accessToken, user.role);
+          return {
+            user,
+            accessToken,
+            refreshToken: resolvedRefreshToken,
+            isAuthenticated: true,
+          };
         });
       },
       clearAuth: () => {

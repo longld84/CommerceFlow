@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Đơn hàng đã hủy thanh toán | CommerceFlow",
+  title: "Đơn hàng đã hủy thanh toán | Sunset Studio",
 };
 
 export default function CheckoutCancelPage() {

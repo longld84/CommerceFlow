@@ -5,7 +5,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { authService } from "@/services/auth.service";
 
 export function useAuth() {
-  const { user, accessToken, isAuthenticated, setAuth, clearAuth } = useAuthStore();
+  const { user, accessToken, refreshToken, isAuthenticated, setAuth, clearAuth } = useAuthStore();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -15,7 +15,8 @@ export function useAuth() {
         .getMe()
         .then((res) => {
           if (res?.data) {
-            setAuth(res.data, accessToken);
+            const latestToken = useAuthStore.getState().accessToken || accessToken;
+            setAuth(res.data, latestToken, refreshToken ?? undefined);
           }
         })
         .catch(() => {
@@ -27,7 +28,7 @@ export function useAuth() {
     } else {
       setLoading(false);
     }
-  }, [accessToken, clearAuth, setAuth]);
+  }, [accessToken, refreshToken, clearAuth, setAuth]);
 
   return { user, loading, isAuthenticated, clearAuth };
 }

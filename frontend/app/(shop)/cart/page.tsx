@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Giỏ hàng | CommerceFlow",
+  title: "Giỏ hàng | Sunset Studio",
 };
 
 export default function CartPage() {
